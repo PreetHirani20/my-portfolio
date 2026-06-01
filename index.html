@@ -13,25 +13,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
     <style>
-        body {
-            cursor: none;
-        }
-
-        .btn-primary,
-        .btn-secondary {
-            cursor: none;
-        }
+        /* See style.css for cursor logic */
     </style>
 </head>
 
 <body>
     <div class="cursor-dot" id="cursorDot"></div>
     <div id="main-wrapper"
-        style="transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center center; min-height: 100vh; background: var(--bg); overflow: hidden;">
+        style="transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center center; min-height: 100dvh; background: var(--bg); overflow: hidden;">
 
         <!-- NAV -->
         <nav>
-            <div class="nav-logo">P<span>.</span>Hirani</div>
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="nav-logo"
+                style="text-decoration: none;">P<span>.</span>Hirani</a>
             <div class="hamburger">
                 <span></span>
                 <span></span>
@@ -82,12 +76,34 @@
                     <span class="line1">Building AI</span><br>
                     <span class="line2">Systems that</span><br>
                     <span class="line2">Ship.</span>
-                    <span class="line3">Meta PyTorch Finalist · Full-Stack + AI Automation · Mumbai</span>
                 </h1>
                 <p class="hero-desc">
                     I design and deploy AI infrastructure that solves real enterprise problems — from LLM orchestration
                     pipelines to reinforcement learning environments. 1.5 years of production-grade delivery.
                 </p>
+                <div class="hero-tags"
+                    style="display: flex; gap: 12px; margin-top: 24px; margin-bottom: 40px; flex-wrap: wrap;">
+                    <span class="hero-tag">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-right: 6px; margin-top: -1px;">
+                            <path
+                                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+                            </path>
+                        </svg>
+                        Meta PyTorch Finalist
+                    </span>
+                    <span class="hero-tag">
+                        Full-Stack + AI Automation
+                    </span>
+                    <span class="hero-tag">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-right: 6px; margin-top: -1px;">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        Mumbai
+                    </span>
+                </div>
                 <div class="hero-ctas">
                     <a href="#projects" class="btn-primary">
                         View Projects <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
@@ -615,8 +631,8 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 4: Truck Management Portal -->
-                    <div class="project-card">
+                    <!-- PROJECT 5: Truck Management Portal -->
+                    <div class="project-card hidden-project" id="project-5" style="cursor: pointer;">
                         <div class="project-visual">
                             <svg viewBox="0 0 320 240" width="100%" height="100%">
                                 <rect width="320" height="240" fill="rgba(17,17,26,0.5)" />
@@ -714,8 +730,8 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 5: Skin Cancer Detection -->
-                    <div class="project-card reverse">
+                    <!-- PROJECT 6: Skin Cancer Detection -->
+                    <div class="project-card reverse hidden-project" id="project-6">
                         <div>
                             <div class="project-number">06 / 08</div>
                             <div class="project-tag">Machine Learning · Computer Vision</div>
@@ -734,6 +750,17 @@
                                 <span class="stack-pill">Keras</span>
                                 <span class="stack-pill">CNN</span>
                                 <span class="stack-pill">Python</span>
+                            </div>
+                            <div style="margin-top: 24px;">
+                                <a href="https://github.com/PreetHirani20/Skin-Cancer-Detection" target="_blank"
+                                    class="btn-secondary"
+                                    style="padding: 10px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">
+                                    View on GitHub <svg width="12" height="12" viewBox="0 0 14 14" fill="none"
+                                        style="margin-left:4px; margin-top: -2px;">
+                                        <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
                             </div>
                         </div>
                         <div class="project-visual">
@@ -757,8 +784,8 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 6: Paracassa WebApp -->
-                    <div class="project-card">
+                    <!-- PROJECT 7: Paracassa WebApp -->
+                    <div class="project-card hidden-project" id="project-7">
                         <div class="project-visual">
                             <svg viewBox="0 0 320 240" width="100%" height="100%">
                                 <rect width="320" height="240" fill="rgba(17,17,26,0.5)" />
@@ -790,11 +817,22 @@
                                 <span class="stack-pill">Node.js</span>
                                 <span class="stack-pill">Postman</span>
                             </div>
+                            <div style="margin-top: 24px;">
+                                <a href="https://github.com/PreetHirani20/ParacassaApp" target="_blank"
+                                    class="btn-secondary"
+                                    style="padding: 10px 20px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;">
+                                    View on GitHub <svg width="12" height="12" viewBox="0 0 14 14" fill="none"
+                                        style="margin-left:4px; margin-top: -2px;">
+                                        <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- PROJECT 7: Fake News Classification -->
-                    <div class="project-card reverse">
+                    <!-- PROJECT 8: Fake News Classification -->
+                    <div class="project-card reverse hidden-project" id="project-8">
                         <div>
                             <div class="project-number">08 / 08</div>
                             <div class="project-tag">NLP · Machine Learning</div>
@@ -840,6 +878,9 @@
                         </div>
                     </div>
 
+                </div>
+                <div style="text-align: center; margin-top: 64px;">
+                    <button id="seeMoreBtn" class="btn-primary" style="display: inline-flex;">See More Projects</button>
                 </div>
             </div>
         </section>
@@ -1342,9 +1383,9 @@
                 <p class="contact-sub">Looking for someone who ships? Let's talk about what we can
                     build together.</p>
                 <div>
-                    <a href="mailto:hiranipreet20@gmail.com" class="btn-primary"
+                    <a href="mailto:hiranipreet20@gmail.com" id="emailBtn" class="btn-primary"
                         style="display:inline-flex;text-decoration:none;">
-                        hiranipreet20@gmail.com
+                        <span>hiranipreet20@gmail.com</span>
                         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="margin-top:1px">
                             <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                                 stroke-linejoin="round" />
@@ -2346,6 +2387,107 @@
             onboardRunning = false;
         }
     </script>
+
+    <!-- PORTAL OVERLAY 5: TRUCK MANAGEMENT PORTAL -->
+    <div id="portal-overlay-5" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal5">X</button>
+        <div class="portal-hero" id="portalHero5">
+            <!-- Visual gets moved here -->
+        </div>
+        <div class="portal-body" id="portalBody5">
+            <div class="portal-content-inner portal-content-inner-5">
+                <div class="portal-tags">
+                    <span>Enterprise · Production</span>
+                </div>
+
+                <h2 class="portal-title">Truck Management Portal</h2>
+                <p class="portal-subtitle" style="max-width: 800px;">Enterprise logistics portal for Allcargo. Real-time
+                    transporter scheduling, route optimization, and operational tracking.</p>
+
+                <div class="portal-links">
+                    <a href="https://truckingportal.ecu360.com" target="_blank" class="portal-link-btn">View Live
+                        Website <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+                            style="margin-top:1px; margin-left:6px;">
+                            <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+
+                <p style="margin-top: 16px; color: var(--muted); font-size: 13px;">* The live portal requires enterprise
+                    credentials to login.</p>
+
+                <div class="showcase-container" style="margin-top: 64px;">
+
+                    <!-- Item 1: Login -->
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="assets/Trucking-login.png" alt="Login Interface"
+                                style="width: 100%; height: auto; border-radius: 8px; aspect-ratio: auto; object-fit: contain; image-rendering: auto; filter: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Secure Enterprise Access</h3>
+                            <p>Authentication flow built for enterprise scale, ensuring secure access to operational
+                                data for different roles.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Dashboard -->
+                    <div class="showcase-item reverse">
+                        <div class="showcase-image">
+                            <img src="assets/Trucking-dashboard.png" alt="Dashboard"
+                                style="width: 100%; height: auto; border-radius: 8px; aspect-ratio: auto; object-fit: contain; image-rendering: auto; filter: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Real-time Dashboard</h3>
+                            <p>Overview of active transporters, delayed shipments, and scheduling efficiency. Provides
+                                an instant bird's eye view for operations managers.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Pickups -->
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="assets/Trucking-pickups.png" alt="Pickups Schedule"
+                                style="width: 100%; height: auto; border-radius: 8px; aspect-ratio: auto; object-fit: contain; image-rendering: auto; filter: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Pickups & Scheduling</h3>
+                            <p>Detailed scheduling for pickups. Cuts down manual tracking time by 40% and improves
+                                on-time loading rate.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Deliveries -->
+                    <div class="showcase-item reverse">
+                        <div class="showcase-image">
+                            <img src="assets/Trucking-deliveries.png" alt="Deliveries Tracking"
+                                style="width: 100%; height: auto; border-radius: 8px; aspect-ratio: auto; object-fit: contain; image-rendering: auto; filter: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Deliveries Management</h3>
+                            <p>End-to-end delivery tracking, allowing for proactive routing and minimizing transit
+                                delays across the network.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: Modal -->
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="assets/Trucking-modal.png" alt="Interactive Modals"
+                                style="width: 100%; height: auto; border-radius: 8px; aspect-ratio: auto; object-fit: contain; image-rendering: auto; filter: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Quick Actions</h3>
+                            <p>Optimized interactive modals that allow operators to quickly edit entries, update
+                                statuses, or assign drivers without leaving the view.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
 
     <!-- GSAP Flip Plugin -->
 

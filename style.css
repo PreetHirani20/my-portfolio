@@ -75,6 +75,7 @@ nav {
   border-bottom: 1px solid var(--border);
   background: rgba(6, 6, 8, 0.7);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .nav-logo {
@@ -169,6 +170,7 @@ section {
     linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
 }
 
 .loading-orb {
@@ -400,6 +402,25 @@ section {
   margin-bottom: 48px;
 }
 
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--muted2);
+  transition: all 0.3s ease;
+}
+
+.hero-tag:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
 .hero-ctas {
   display: flex;
   gap: 16px;
@@ -612,6 +633,10 @@ section {
   letter-spacing: 0.1em;
   color: var(--muted2);
   margin-bottom: 16px;
+}
+
+.hidden-project {
+  display: none !important;
 }
 
 .project-tag {
@@ -1298,6 +1323,12 @@ footer {
   }
 }
 
+@media (pointer: fine) {
+  body, .btn-primary, .btn-secondary, a {
+    cursor: none;
+  }
+}
+
 
 /* ==============================
    WRITING / BLOGS
@@ -1481,9 +1512,10 @@ footer {
     top: 0;
     right: -100%;
     width: 70%;
-    height: 100vh;
+    height: 100dvh;
     background: rgba(17, 17, 26, 0.98);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-left: 1px solid var(--border);
     flex-direction: column;
     justify-content: center;
@@ -1505,11 +1537,6 @@ footer {
   .old-nav-links-ignore {
     gap: 12px;
     flex-wrap: nowrap;
-  }
-
-  .nav-links a {
-    font-size: 11px;
-    letter-spacing: 0;
   }
 
   /* Hero */
@@ -1705,6 +1732,7 @@ footer {
   z-index: 2010;
   transition: background 0.3s;
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .close-drawer {
@@ -1830,6 +1858,7 @@ footer {
   max-width: 100vw;
   background: rgba(12, 12, 16, 0.98);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-left: 1px solid var(--border);
   z-index: 2000;
   transform: translateX(100%);
@@ -2731,7 +2760,7 @@ body.drawer-open #main-wrapper {
         }
 
         @media (max-width: 1024px) {
-            .demo-container {
+            .demo-container, .demo-container-4 {
                 grid-template-columns: 1fr;
                 padding: 40px 24px;
             }
@@ -2746,6 +2775,9 @@ body.drawer-open #main-wrapper {
         @media (max-width: 600px) {
             .metrics-grid {
                 grid-template-columns: 1fr;
+            }
+            .metrics-grid-4 {
+                grid-template-columns: 1fr 1fr;
             }
             .panel-footer {
                 flex-direction: column;

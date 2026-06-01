@@ -3,7 +3,7 @@
     
     // Disable scroll during load
     document.body.style.overflow = 'hidden';
-    window.addEventListener('load', () => {
+    const hideLoader = () => {
         setTimeout(() => {
             const loader = document.getElementById('loading');
             if (loader) {
@@ -15,7 +15,13 @@
                 }, 800);
             }
         }, 2500);
-    });
+    };
+
+    if (document.readyState === 'complete') {
+        hideLoader();
+    } else {
+        window.addEventListener('load', hideLoader);
+    }
 
     const EASE = 'power4.out';
 
@@ -411,4 +417,104 @@
             }});
         });
     }
+
+    // CONCEPT 5: PORTAL 5 LOGIC (Truck Management Portal)
+    const project5 = document.getElementById('project-5');
+    const portalOverlay5 = document.getElementById('portal-overlay-5');
+    const closePortalBtn5 = document.getElementById('closePortal5');
+    const portalHero5 = document.getElementById('portalHero5');
+    const portalContentInner5 = document.querySelector('.portal-content-inner-5');
+
+    if (project5 && portalOverlay5 && window.Flip) {
+        project5.addEventListener('click', () => {
+            document.body.style.overflow = 'hidden';
+            portalOverlay5.classList.remove('hidden');
+            
+            const originalVisual = project5.querySelector('.project-visual');
+            const state = Flip.getState(originalVisual);
+            // Create placeholder
+            const placeholder = document.createElement('div');
+            placeholder.className = 'visual-placeholder';
+            placeholder.style.width = originalVisual.offsetWidth + 'px';
+            placeholder.style.height = originalVisual.offsetHeight + 'px';
+            project5.insertBefore(placeholder, originalVisual);
+            
+            portalHero5.appendChild(originalVisual);
+            
+            originalVisual.style.position = 'absolute';
+            originalVisual.style.inset = '0';
+            originalVisual.style.width = '100%';
+            originalVisual.style.height = '100%';
+            originalVisual.style.borderRadius = '0';
+            originalVisual.style.border = 'none';
+            originalVisual.style.zIndex = '1';
+            
+            portalOverlay5.classList.add('active');
+            
+            Flip.from(state, {
+                duration: 0.8,
+                ease: 'power4.inOut',
+                absolute: true,
+                onComplete: () => {
+                    gsap.to(portalContentInner5, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' });
+                }
+            });
+        });
+
+        closePortalBtn5.addEventListener('click', () => {
+            gsap.to(portalContentInner5, { opacity: 0, y: 30, duration: 0.3, onComplete: () => {
+                const visual = portalHero5.querySelector('.project-visual');
+                const state = Flip.getState(visual);
+                
+                const placeholder = project5.querySelector('.visual-placeholder');
+                if (placeholder) {
+                    placeholder.replaceWith(visual);
+                } else {
+                    project5.appendChild(visual);
+                }
+                
+                visual.style.position = '';
+                visual.style.inset = '';
+                visual.style.width = '';
+                visual.style.height = '';
+                visual.style.borderRadius = '';
+                visual.style.border = '';
+                visual.style.zIndex = '';
+                
+                project5.style.overflow = 'visible';
+                portalOverlay5.classList.remove('active');
+                
+                Flip.from(state, {
+                    duration: 0.8,
+                    ease: 'power4.inOut',
+                    absolute: false,
+                    scale: true,
+                    onComplete: () => {
+                        project5.style.overflow = '';
+                        portalOverlay5.classList.add('hidden');
+                        portalOverlay5.scrollTo(0, 0);
+                        document.body.style.overflow = '';
+                    }
+                });
+            }});
+        });
+    }
+
+    // SEE MORE PROJECTS BUTTON LOGIC
+    const seeMoreBtn = document.getElementById('seeMoreBtn');
+    const hiddenProjects = document.querySelectorAll('.project-card.hidden-project');
+    if (seeMoreBtn) {
+        seeMoreBtn.addEventListener('click', () => {
+            hiddenProjects.forEach(p => {
+                p.classList.remove('hidden-project');
+                gsap.fromTo(p, {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.6});
+            });
+            seeMoreBtn.style.display = 'none';
+            // Wait slightly for layout to settle then refresh scroll triggers
+            setTimeout(() => {
+                ScrollTrigger.refresh();
+            }, 100);
+        });
+    }
+
 })();
