@@ -2808,3 +2808,15 @@ footer {
     gap: 8px;
   }
 }
+
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+  z-index: 9999;
+  transition: width 0.1s ease-out;
+}

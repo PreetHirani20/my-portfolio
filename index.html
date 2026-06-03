@@ -4,6 +4,23 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Open Graph / SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://preethirani20.github.io/my-portfolio/">
+    <meta property="og:title" content="Preet Hirani - AI Systems Engineer">
+    <meta property="og:description"
+        content="Portfolio of Preet Hirani, a Full-Stack developer and AI Systems Engineer from Mumbai.">
+    <meta property="og:image" content="https://preethirani20.github.io/my-portfolio/assets/og-banner.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://preethirani20.github.io/my-portfolio/">
+    <meta property="twitter:title" content="Preet Hirani - AI Systems Engineer">
+    <meta property="twitter:description"
+        content="Portfolio of Preet Hirani, a Full-Stack developer and AI Systems Engineer from Mumbai.">
+    <meta property="twitter:image" content="https://preethirani20.github.io/my-portfolio/assets/og-banner.png">
+
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
         rel="stylesheet" />
@@ -15,9 +32,28 @@
     <style>
         /* See style.css for cursor logic */
     </style>
+    <noscript>
+        <style>
+            #loading {
+                display: none !important;
+            }
+
+            #main-wrapper {
+                opacity: 1 !important;
+                visibility: visible !important;
+                pointer-events: all !important;
+                filter: none !important;
+            }
+
+            body {
+                overflow: auto !important;
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
+    <div id="scroll-progress"></div>
     <div class="cursor-dot" id="cursorDot"></div>
     <div id="main-wrapper"
         style="transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center center; min-height: 100dvh; background: var(--bg); overflow: hidden;">
@@ -1399,7 +1435,8 @@
                     <a href="https://github.com/PreetHirani20" class="contact-link"
                         target="_blank">github.com/PreetHirani20</a>
                     <span class="contact-divider">·</span>
-                    <span class="contact-link">Mumbai, India</span>
+                    <span class="contact-link">Mumbai, India <span id="mumbai-time"
+                            style="color: var(--purple); margin-left: 6px; font-family: 'Fira Code', monospace; font-size: 0.9em;"></span></span>
                     <span class="contact-divider">·</span>
                     <span class="contact-link">+91 9869181708</span>
                 </div>
@@ -1754,7 +1791,8 @@
                             <div class="email-body">
                                 <div class="email-subject" id="email-subj">Scaling your operations with AI</div>
                                 <div class="email-text">
-                                    Hi <span id="email-biz" style="color: #fff; font-weight: 500;">Team</span>,<br><br>
+                                    Hi <span id="email-biz"
+                                        style="color: #fff; font-weight: 500;">Team</span>,<br><br>
                                     I build autonomous AI systems that help businesses automate their lead generation
                                     and internal workflows, saving 10-20 hours a week.<br><br>
                                     I noticed your recent growth and'd love to show you a quick demo of how a custom AI

@@ -66,6 +66,36 @@
     }
 
     gsap.registerPlugin(ScrollTrigger);
+
+    // --- Premium Enhancements ---
+    
+    // 1. Scroll Progress Indicator
+    const scrollProgress = document.getElementById('scroll-progress');
+    if (scrollProgress) {
+        gsap.to(scrollProgress, {
+            width: '100%',
+            ease: 'none',
+            scrollTrigger: {
+                trigger: document.body,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 0.1
+            }
+        });
+    }
+
+    // 2. Dynamic Footer Time (Mumbai)
+    const timeSpan = document.getElementById('mumbai-time');
+    if (timeSpan) {
+        const updateTime = () => {
+            const now = new Date();
+            const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true };
+            timeSpan.innerText = now.toLocaleTimeString('en-US', options) + ' IST';
+        };
+        updateTime();
+        setInterval(updateTime, 1000);
+    }
+
     
     gsap.utils.toArray('.project-card').forEach((card, i) => {
         gsap.from(card, { scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' }, opacity: 0, y: 60, duration: 0.9, ease: EASE });
