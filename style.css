@@ -1570,18 +1570,19 @@ footer {
   /* Project Cards */
   .project-card {
     grid-template-columns: 1fr !important;
-    /* Stack */
     padding: 24px;
-    gap: 32px;
+    gap: 24px;
+    overflow: hidden;
   }
 
-  .project-card.reverse {
-    direction: ltr;
-  }
+  .project-title { font-size: 28px; line-height: 1.2; }
+  .project-desc { font-size: 15px; }
 
   .project-visual {
-    height: 220px;
-    order: -1;
+    height: auto;
+    min-height: 200px;
+    padding: 16px;
+    order: -1 !important;
   }
 
   /* Visual on top */
@@ -1669,6 +1670,30 @@ footer {
   .footer-links {
     justify-content: center;
     flex-wrap: wrap;
+  }
+
+  /* PORTAL AND SHOWCASE EXTRAS */
+  .portal-body { padding: 32px 20px; }
+  .portal-title { font-size: 28px; line-height: 1.2; margin-top: 12px; }
+  .portal-subtitle { font-size: 16px; margin-bottom: 24px; }
+  .portal-hero { height: 35vh; }
+  .close-portal { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 14px; }
+  .portal-links { flex-direction: column; gap: 12px; }
+  .portal-link-btn { font-size: 13px; width: 100%; justify-content: center; }
+  .portal-metrics-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+  .portal-metric-card { padding: 16px; }
+  .portal-metric-val { font-size: 24px; }
+  .portal-diagram { padding: 16px; border-radius: 12px; }
+  .terminal-mock { margin-top: 24px; }
+  .terminal-body { padding: 16px; font-size: 12px; }
+
+  .showcase-item {
+      flex-direction: column !important;
+      gap: 24px;
+      padding: 24px;
+  }
+  .showcase-item.reverse {
+      flex-direction: column !important;
   }
 }
 
@@ -2084,268 +2109,6 @@ footer {
   color: #e5e7eb;
 }
 
-/* Scale wrapper class */
-body.drawer-open {
-  overflow: hidden;
-}
-body.drawer-open #main-wrapper {
-  transform: scale(0.95) translateX(-2%);
-  filter: blur(5px) brightness(0.6);
-  border-radius: 24px;
-  pointer-events: none;
-}
-
-
-/* ========================
-   MOBILE RESPONSIVENESS
-   ======================== */
-@media (max-width: 768px) {
-  nav { padding: 16px 20px; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-  
-  #hero { padding: 100px 20px 60px; min-height: auto; }
-  .hero-headline { font-size: 40px; line-height: 1.2; }
-  .hero-desc { font-size: 16px; margin-bottom: 32px; }
-  .hero-visual { display: none; }
-  .hero-meta { flex-direction: column; gap: 20px; margin-top: 32px; }
-  
-  #projects, #architecture, #contact { padding: 60px 20px; }
-  .section-title { font-size: 32px; line-height: 1.2; }
-  .section-sub { font-size: 16px; }
-  
-  .project-card { 
-    grid-template-columns: 1fr !important; 
-    gap: 24px; 
-    padding: 20px; 
-    overflow: hidden; 
-  }
-  .project-card.reverse > div:first-child { order: 2; }
-  .project-title { font-size: 28px; line-height: 1.2; }
-  .project-desc { font-size: 15px; }
-  .project-visual { height: auto; min-height: 200px; padding: 16px; }
-  
-  .arch-container { grid-template-columns: 1fr; gap: 32px; }
-  
-  .portal-body { padding: 32px 20px; }
-  .portal-title { font-size: 28px; line-height: 1.2; margin-top: 12px; }
-  .portal-subtitle { font-size: 16px; margin-bottom: 24px; }
-  .portal-hero { height: 35vh; }
-  .close-portal { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 14px; }
-  .portal-links { flex-direction: column; gap: 12px; }
-  .portal-link-btn { font-size: 13px; width: 100%; justify-content: center; }
-  .portal-metrics-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
-  .portal-metric-card { padding: 16px; }
-  .portal-metric-val { font-size: 24px; }
-  .portal-diagram { padding: 16px; border-radius: 12px; }
-  .terminal-mock { margin-top: 24px; }
-  .terminal-body { padding: 16px; font-size: 12px; }
-
-  /* Mobile override for Dropgen Showcase */
-  .showcase-item {
-      flex-direction: column !important;
-      gap: 24px;
-      padding: 24px;
-  }
-}
-
-.gallery-info h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 24px;
-  color: var(--blue);
-  margin-bottom: 12px;
-}
-
-.gallery-info p {
-  font-size: 16px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-/* Portal Specific Enhancements */
-.portal-links {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
-}
-.portal-link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 100px;
-  color: var(--text);
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-.portal-link-btn:hover {
-  background: rgba(124, 58, 237, 0.15);
-  border-color: rgba(167, 139, 250, 0.4);
-  color: #fff;
-}
-.portal-link-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.portal-metrics-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 48px;
-}
-@media (max-width: 768px) {
-  .portal-metrics-row {
-    grid-template-columns: 1fr;
-  }
-}
-.portal-metric-card {
-  background: rgba(124, 58, 237, 0.08);
-  border: 1px solid rgba(167, 139, 250, 0.15);
-  border-radius: 16px;
-  padding: 24px;
-}
-.portal-metric-val {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--purple);
-  margin-bottom: 4px;
-}
-.portal-metric-label {
-  font-family: 'Fira Code', monospace;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.portal-section h4 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--blue);
-  margin-bottom: 16px;
-}
-
-.portal-diagram {
-  margin-top: 32px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 40px;
-  overflow-x: auto;
-}
-
-.terminal-mock {
-  margin-top: 32px;
-  background: #0f1014;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-}
-.terminal-header {
-  background: #1c1d24;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--border);
-}
-.term-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-.term-dot.close { background: #ff5f56; }
-.term-dot.min { background: #ffbd2e; }
-.term-dot.max { background: #27c93f; }
-.term-title {
-  margin-left: auto;
-  margin-right: auto;
-  font-family: 'Fira Code', monospace;
-  font-size: 12px;
-  color: var(--muted);
-}
-.terminal-body {
-  padding: 24px;
-  font-family: 'Fira Code', monospace;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #e5e7eb;
-}
-
-/* Scale wrapper class */
-body.drawer-open {
-  overflow: hidden;
-}
-body.drawer-open #main-wrapper {
-  transform: scale(0.95) translateX(-2%);
-  filter: blur(5px) brightness(0.6);
-  border-radius: 24px;
-  pointer-events: none;
-}
-
-
-/* ========================
-   MOBILE RESPONSIVENESS
-   ======================== */
-@media (max-width: 768px) {
-  nav { padding: 16px 20px; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-  
-  #hero { padding: 100px 20px 60px; min-height: auto; }
-  .hero-headline { font-size: 40px; line-height: 1.2; }
-  .hero-desc { font-size: 16px; margin-bottom: 32px; }
-  .hero-visual { display: none; }
-  .hero-meta { flex-direction: column; gap: 20px; margin-top: 32px; }
-  
-  #projects, #architecture, #contact { padding: 60px 20px; }
-  .section-title { font-size: 32px; line-height: 1.2; }
-  .section-sub { font-size: 16px; }
-  
-  .project-card { 
-    grid-template-columns: 1fr !important; 
-    gap: 24px; 
-    padding: 20px; 
-    overflow: hidden; 
-  }
-  .project-card.reverse > div:first-child { order: 2; }
-  .project-title { font-size: 28px; line-height: 1.2; }
-  .project-desc { font-size: 15px; }
-  .project-visual { height: auto; min-height: 200px; padding: 16px; }
-  
-  .arch-container { grid-template-columns: 1fr; gap: 32px; }
-  
-  .portal-body { padding: 32px 20px; }
-  .portal-title { font-size: 28px; line-height: 1.2; margin-top: 12px; }
-  .portal-subtitle { font-size: 16px; margin-bottom: 24px; }
-  .portal-hero { height: 35vh; }
-  .close-portal { top: 12px; right: 12px; width: 36px; height: 36px; font-size: 14px; }
-  .portal-links { flex-direction: column; gap: 12px; }
-  .portal-link-btn { font-size: 13px; width: 100%; justify-content: center; }
-  .portal-metrics-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
-  .portal-metric-card { padding: 16px; }
-  .portal-metric-val { font-size: 24px; }
-  .portal-diagram { padding: 16px; border-radius: 12px; }
-  .terminal-mock { margin-top: 24px; }
-  .terminal-body { padding: 16px; font-size: 12px; }
-
-  /* Mobile override for Dropgen Showcase */
-  .showcase-item {
-      flex-direction: column !important;
-      gap: 24px;
-      padding: 24px;
-  }
-  .showcase-item.reverse {
-      flex-direction: column !important;
-  }
-}
 
 /* ========================
    DROPGEN SHOWCASE STYLES
