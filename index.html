@@ -24,7 +24,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -310,10 +310,121 @@
 
                 <div class="project-grid">
 
-                    <!-- PROJECT 1: OpenEnv Logistics -->
+                    <!-- PROJECT 1: Agent Armor -->
                     <div class="project-card" id="project-1" style="cursor: pointer;">
                         <div>
-                            <div class="project-number">01 / 08</div>
+                            <div class="project-number">01 / 09</div>
+                            <div class="project-tag">🛡️ AI Security & Defense</div>
+                            <div class="project-title">Agent Armor</div>
+                            <p class="project-desc">A high-speed, local middleware layer that secures autonomous AI agents
+                                from prompt injections and unauthorized tool executions without adding cloud API latency.</p>
+                            <div class="project-metrics">
+                                <div class="metric">
+                                    <div class="metric-val">&lt; 50ms</div>
+                                    <div class="metric-label">Inline Latency</div>
+                                </div>
+                                <div class="metric">
+                                    <div class="metric-val">$0 / Local</div>
+                                    <div class="metric-label">API Overhead</div>
+                                </div>
+                            </div>
+                            <div class="project-stack">
+                                <span class="stack-pill">Ollama</span>
+                                <span class="stack-pill">Llama Guard 3</span>
+                                <span class="stack-pill">Supabase</span>
+                                <span class="stack-pill">NeMo Guardrails</span>
+                                <span class="stack-pill">Langfuse</span>
+                            </div>
+                        </div>
+                        <div class="project-visual">
+                            <svg viewBox="0 0 320 240" width="100%" height="100%">
+                                <defs>
+                                    <radialGradient id="pg0" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.12" />
+                                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.02" />
+                                    </radialGradient>
+                                    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.8" />
+                                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.8" />
+                                    </linearGradient>
+                                    <marker id="aa-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4"
+                                        markerHeight="4" orient="auto">
+                                        <path d="M1 1L5 3L1 5" fill="none" stroke="rgba(16,185,129,0.7)"
+                                            stroke-width="1.2" />
+                                    </marker>
+                                </defs>
+                                <rect width="320" height="240" fill="url(#pg0)" />
+                                <!-- Radar grid -->
+                                <circle cx="160" cy="110" r="75" fill="none" stroke="rgba(16,185,129,0.08)"
+                                    stroke-width="1" stroke-dasharray="4 4" />
+                                <circle cx="160" cy="110" r="50" fill="none" stroke="rgba(124,58,237,0.12)"
+                                    stroke-width="1" />
+                                <circle cx="160" cy="110" r="28" fill="rgba(16,185,129,0.06)"
+                                    stroke="rgba(16,185,129,0.3)" stroke-width="1.2" />
+
+                                <!-- Shield Core -->
+                                <path d="M160 92 L176 99 C176 116 168 126 160 131 C152 126 144 116 144 99 Z"
+                                    fill="rgba(16,185,129,0.18)" stroke="url(#shieldGrad)" stroke-width="1.5" />
+                                <text x="160" y="114" text-anchor="middle" fill="#34d399" font-family="Space Grotesk"
+                                    font-size="7.5" font-weight="700" letter-spacing="0.05em">FIREWALL</text>
+                                <text x="160" y="123" text-anchor="middle" fill="rgba(255,255,255,0.6)"
+                                    font-family="Fira Code" font-size="5.5">&lt;50ms SLM</text>
+
+                                <!-- Threat Intercept Node (Left) -->
+                                <rect x="24" y="94" width="76" height="32" rx="6" fill="rgba(239,68,68,0.1)"
+                                    stroke="rgba(239,68,68,0.35)" stroke-width="0.8" />
+                                <text x="62" y="107" text-anchor="middle" fill="#f87171" font-family="Fira Code"
+                                    font-size="6.5" font-weight="600">INJECTION</text>
+                                <text x="62" y="118" text-anchor="middle" fill="rgba(248,113,113,0.7)"
+                                    font-family="Fira Code" font-size="5.5">INTERCEPTED</text>
+                                <line x1="100" y1="110" x2="130" y2="110" stroke="rgba(239,68,68,0.5)" stroke-width="1"
+                                    stroke-dasharray="3 3" marker-end="url(#aa-arrow)" />
+
+                                <!-- Honeypot Node (Right) -->
+                                <rect x="220" y="94" width="76" height="32" rx="6" fill="rgba(124,58,237,0.12)"
+                                    stroke="rgba(167,139,250,0.35)" stroke-width="0.8" />
+                                <text x="258" y="107" text-anchor="middle" fill="#a78bfa" font-family="Fira Code"
+                                    font-size="6.5" font-weight="600">HONEYPOT</text>
+                                <text x="258" y="118" text-anchor="middle" fill="rgba(167,139,250,0.7)"
+                                    font-family="Fira Code" font-size="5.5">DECOY TRAP</text>
+                                <line x1="190" y1="110" x2="220" y2="110" stroke="rgba(167,139,250,0.5)"
+                                    stroke-width="1" stroke-dasharray="3 3" />
+
+                                <!-- Langfuse Tracing Node (Bottom) -->
+                                <rect x="110" y="174" width="100" height="28" rx="6" fill="rgba(16,185,129,0.1)"
+                                    stroke="rgba(16,185,129,0.3)" stroke-width="0.8" />
+                                <text x="160" y="186" text-anchor="middle" fill="#34d399" font-family="Fira Code"
+                                    font-size="6.5">LANGFUSE TELEMETRY</text>
+                                <text x="160" y="196" text-anchor="middle" fill="rgba(255,255,255,0.4)"
+                                    font-family="Fira Code" font-size="5.5">100% Zero-Trust Tracing</text>
+                                <line x1="160" y1="140" x2="160" y2="174" stroke="rgba(16,185,129,0.4)" stroke-width="1"
+                                    stroke-dasharray="2 2" />
+
+                                <!-- Live Interception Status Bar -->
+                                <rect x="40" y="212" width="240" height="18" rx="4" fill="rgba(255,255,255,0.03)"
+                                    stroke="rgba(255,255,255,0.08)" stroke-width="0.5" />
+                                <circle cx="52" cy="221" r="3" fill="#10b981">
+                                    <animate attributeName="opacity" values="1;0.2;1" dur="1.5s"
+                                        repeatCount="indefinite" />
+                                </circle>
+                                <text x="60" y="224" fill="rgba(255,255,255,0.75)" font-family="Fira Code"
+                                    font-size="6" letter-spacing="0.02em">ZERO-TRUST: ACTIVE</text>
+                                <text x="270" y="224" text-anchor="end" fill="#34d399" font-family="Fira Code"
+                                    font-size="6" font-weight="600" letter-spacing="0.02em">LATENCY: &lt;50ms</text>
+
+                                <!-- Animated Threat Blocker particle -->
+                                <circle r="3" fill="#ef4444">
+                                    <animateMotion dur="2.2s" repeatCount="indefinite" path="M30,110 L144,110 L258,110" />
+                                    <animate attributeName="opacity" values="1;1;0" dur="2.2s" repeatCount="indefinite" />
+                                </circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 2: OpenEnv Logistics -->
+                    <div class="project-card reverse" id="project-2" style="cursor: pointer;">
+                        <div>
+                            <div class="project-number">02 / 09</div>
                             <div class="project-tag">🏆 Hackathon Finalist</div>
                             <div class="project-title">OpenEnv Logistics</div>
                             <p class="project-desc">A fully containerized RL environment to benchmark LLM-powered
@@ -402,8 +513,8 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 2: DropGen AI -->
-                    <div class="project-card reverse" id="project-2" style="cursor: pointer;">
+                    <!-- PROJECT 3: DropGen AI -->
+                    <div class="project-card" id="project-3" style="cursor: pointer;">
                         <div class="project-visual">
                             <svg viewBox="0 0 320 240" width="100%" height="100%">
                                 <defs>
@@ -450,7 +561,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="project-number">02 / 08</div>
+                            <div class="project-number">03 / 09</div>
                             <div class="project-tag">AI SaaS Platform</div>
                             <div class="project-title">DropGen AI</div>
                             <p class="project-desc">AI-powered SaaS combining ML trend prediction with Llama 3 70B for
@@ -476,11 +587,10 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 3: AI Outreach System -->
-                    <!-- PROJECT NEW: AI Outreach -->
-                    <div class="project-card" id="project-3" style="cursor: pointer;">
+                    <!-- PROJECT 4: AI Outreach System -->
+                    <div class="project-card reverse" id="project-4" style="cursor: pointer;">
                         <div>
-                            <div class="project-number">03 / 08</div>
+                            <div class="project-number">04 / 09</div>
                             <div class="project-tag">Automation · AI Outreach</div>
                             <div class="project-title">AI-Powered Outreach System</div>
                             <p class="project-desc">Autonomous AI outreach engine that discovers Google Maps leads,
@@ -564,10 +674,12 @@
                                 </defs>
                             </svg>
                         </div>
-                    </div><!-- PROJECT 3: Client Onboarding Automation -->
-                    <div class="project-card reverse" id="project-4" style="cursor: pointer;">
+                    </div>
+
+                    <!-- PROJECT 5: Client Onboarding Automation -->
+                    <div class="project-card hidden-project" id="project-5" style="cursor: pointer;">
                         <div>
-                            <div class="project-number">04 / 08</div>
+                            <div class="project-number">05 / 09</div>
                             <div class="project-tag">Freelance · Shipped</div>
                             <div class="project-title">Client Onboarding Automation</div>
                             <p class="project-desc">End-to-end automation for a paying client: webhook triggers, n8n
@@ -667,8 +779,8 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 5: Truck Management Portal -->
-                    <div class="project-card hidden-project" id="project-5" style="cursor: pointer;">
+                    <!-- PROJECT 6: Truck Management Portal -->
+                    <div class="project-card reverse hidden-project" id="project-6" style="cursor: pointer;">
                         <div class="project-visual">
                             <svg viewBox="0 0 320 240" width="100%" height="100%">
                                 <rect width="320" height="240" fill="rgba(17,17,26,0.5)" />
@@ -739,7 +851,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="project-number">05 / 08</div>
+                            <div class="project-number">06 / 09</div>
                             <div class="project-tag">Enterprise · Production</div>
                             <div class="project-title">Truck Management Portal</div>
                             <p class="project-desc">Led end-to-end delivery of enterprise logistics portal at Allcargo.
@@ -766,10 +878,10 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 6: Skin Cancer Detection -->
-                    <div class="project-card reverse hidden-project" id="project-6">
+                    <!-- PROJECT 7: Skin Cancer Detection -->
+                    <div class="project-card hidden-project" id="project-7">
                         <div>
-                            <div class="project-number">06 / 08</div>
+                            <div class="project-number">07 / 09</div>
                             <div class="project-tag">Machine Learning · Computer Vision</div>
                             <div class="project-title">Skin Cancer Detection</div>
                             <p class="project-desc">Developed a Convolutional Neural Network (CNN) model using
@@ -820,8 +932,8 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 7: Paracassa WebApp -->
-                    <div class="project-card hidden-project" id="project-7">
+                    <!-- PROJECT 8: Paracassa WebApp -->
+                    <div class="project-card reverse hidden-project" id="project-8">
                         <div class="project-visual">
                             <svg viewBox="0 0 320 240" width="100%" height="100%">
                                 <rect width="320" height="240" fill="rgba(17,17,26,0.5)" />
@@ -842,7 +954,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="project-number">07 / 08</div>
+                            <div class="project-number">08 / 09</div>
                             <div class="project-tag">Full Stack · E-Commerce</div>
                             <div class="project-title">Paracassa WebApp</div>
                             <p class="project-desc">Designed and developed a full-stack e-commerce platform integrating
@@ -867,10 +979,10 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT 8: Fake News Classification -->
-                    <div class="project-card reverse hidden-project" id="project-8">
+                    <!-- PROJECT 9: Fake News Classification -->
+                    <div class="project-card hidden-project" id="project-9">
                         <div>
-                            <div class="project-number">08 / 08</div>
+                            <div class="project-number">09 / 09</div>
                             <div class="project-tag">NLP · Machine Learning</div>
                             <div class="project-title">Fake News Classification</div>
                             <p class="project-desc">Trained and tuned a Random Forest classifier enabling faster and
@@ -1459,13 +1571,109 @@
 
     </div> <!-- END #main-wrapper -->
 
-    <!-- CONCEPT 1: PORTAL OVERLAY -->
-    <div id="portal-overlay" class="portal-overlay hidden" data-lenis-prevent>
-        <button class="close-portal" id="closePortal">X</button>
-        <div class="portal-hero" id="portalHero">
+    <!-- CONCEPT 1: PORTAL OVERLAY 1 (Agent Armor) -->
+    <div id="portal-overlay-1" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal1">X</button>
+        <div class="portal-hero" id="portalHero1">
             <!-- Visual gets moved here -->
         </div>
-        <div class="portal-body" id="portalBody">
+        <div class="portal-body" id="portalBody1">
+            <div class="portal-content-inner portal-content-inner-1">
+
+                <div class="portal-links">
+                    <a href="https://github.com/PreetHirani20/agent-armor" target="_blank" rel="noopener noreferrer" class="portal-link-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                            </path>
+                        </svg>
+                        View Source on GitHub
+                    </a>
+                </div>
+
+                <div class="portal-tags">
+                    <span>Ollama</span><span>Llama Guard 3</span><span>Supabase</span><span>NeMo Guardrails</span><span>Langfuse</span>
+                </div>
+
+                <h2 class="portal-title">Agent Armor</h2>
+                <p class="portal-subtitle">Local Zero-Trust Firewall for AI Agents</p>
+
+                <div class="portal-metrics-row">
+                    <div class="portal-metric-card">
+                        <div class="portal-metric-val">&lt; 50ms</div>
+                        <div class="portal-metric-label">Inline Latency</div>
+                    </div>
+                    <div class="portal-metric-card">
+                        <div class="portal-metric-val">100% Local</div>
+                        <div class="portal-metric-label">Zero API Cost &amp; Dependency</div>
+                    </div>
+                </div>
+
+                <div class="portal-section">
+                    <h3>Overview</h3>
+                    <p>A high-speed, local middleware layer that secures autonomous AI agents from prompt injections and unauthorized tool executions without adding cloud API latency.</p>
+                </div>
+
+                <div class="portal-section">
+                    <h3>Core Capabilities</h3>
+                    <ul
+                        style="color: rgba(255, 255, 255, 0.7); font-size: 16px; line-height: 1.6; padding-left: 20px; margin-bottom: 24px;">
+                        <li style="margin-bottom: 10px;"><strong>Sub-50ms Inline Interception:</strong> Uses localized SLMs for real-time threat detection.</li>
+                        <li style="margin-bottom: 10px;"><strong>Dynamic Honeypots:</strong> Generates fake shadow-data on the fly to trap attackers.</li>
+                        <li style="margin-bottom: 10px;"><strong>Zero-Cost Architecture:</strong> Runs entirely locally with zero external API dependencies.</li>
+                        <li style="margin-bottom: 10px;"><strong>Agentic Threat Tracing:</strong> Full integration with Langfuse for real-time telemetry.</li>
+                    </ul>
+                </div>
+
+                <div class="showcase-container" style="margin-top: 48px;">
+
+                    <!-- Item 1: Dashboard -->
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="assets/agentarmor-dashboard.png" alt="Security Operations Dashboard" style="width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; display: block;" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Security Operations Dashboard</h3>
+                            <p>Real-time threat monitoring and dynamic honeypot traps for active agentic workloads.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Terminal -->
+                    <div class="showcase-item reverse">
+                        <div class="showcase-image">
+                            <img src="assets/agentarmor-terminal.png" alt="Terminal Intercept Log" style="width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; display: block;" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Inline Interception Logs</h3>
+                            <p>Sub-50ms localized SLM threat detection logs capturing adversarial prompts before model execution.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Langfuse -->
+                    <div class="showcase-item">
+                        <div class="showcase-image">
+                            <img src="assets/agentarmor-langfuse.png" alt="Langfuse Tracing View" style="width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; display: block;" />
+                        </div>
+                        <div class="showcase-info">
+                            <h3>Agentic Threat Tracing</h3>
+                            <p>Full-spectrum Langfuse telemetry for step-by-step agent execution and observability.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTAL OVERLAY 2: OPENENV LOGISTICS -->
+    <div id="portal-overlay-2" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal2">X</button>
+        <div class="portal-hero" id="portalHero2">
+            <!-- Visual gets moved here -->
+        </div>
+        <div class="portal-body" id="portalBody2">
             <div class="portal-content-inner">
 
                 <div class="portal-links">
@@ -1548,56 +1756,29 @@
                             containing weather data, shipments, routes, and global alerts.</li>
                         <li style="margin-bottom: 8px;"><strong>Action Space:</strong> The AI must reply with strictly
                             formatted JSON choosing one of three actions: <em>Wait</em> (do nothing for a day),
-                            <em>Dispatch</em> (move cargo down optimal route), or <em>Consolidate</em> (wait at port to
-                            group cargo for a 40% cost discount).
-                        </li>
-                        <li style="margin-bottom: 8px;"><strong>Dynamic Modes:</strong> Includes easy, medium, and hard
-                            modes (featuring random port strikes) forcing the AI to reroute dynamically mid-transit.
-                        </li>
+                            <em>Book Space</em> (reserve a sea/air route), or <em>Dispatch</em> (commit cargo).</li>
+                        <li style="margin-bottom: 8px;"><strong>Reward/Penalty:</strong> If the model invents fake
+                            routes, hallucinates non-existent cargo IDs, or outputs invalid JSON, it receives an
+                            immediate negative reward and the step is skipped.</li>
                     </ul>
                 </div>
 
                 <div class="portal-section">
-                    <h3>Defensive Engineering</h3>
-                    <h4>Bulletproofing the Pipeline</h4>
-                    <p>Surviving a 30-minute automated cloud grading gauntlet required strict validation and robust
-                        error handling:</p>
-                    <ul
-                        style="color: rgba(255, 255, 255, 0.7); font-size: 16px; line-height: 1.6; padding-left: 20px; margin-bottom: 24px;">
-                        <li style="margin-bottom: 8px;"><strong>FastAPI & Pydantic Validation:</strong> We cannot trust
-                            AI to return proper data. Pydantic acts as a validation layer; if an LLM returns a wrong
-                            data type, it prevents server contamination and asks the LLM for a proper answer again.</li>
-                        <li style="margin-bottom: 8px;"><strong>Data Formatting:</strong> Output text is stripped of
-                            backslashes and whitespace before it touches the system to prevent downstream crashes.</li>
-                        <li style="margin-bottom: 8px;"><strong>Network Timeouts:</strong> Standard Python requests will
-                            hang forever if the grader drops or an API lags. I added hard 15-second network timeouts to
-                            safely abort calls instead of freezing.</li>
-                        <li style="margin-bottom: 8px;"><strong>The Race Condition Trap:</strong> When booted in the
-                            cloud, the testing script runs in milliseconds while Uvicorn takes 1-2 seconds to bind. To
-                            prevent a <code>ConnectionRefusedError</code> at second zero, I built a startup ping loop
-                            that polls the server up to 15 times, waiting 1 second between each try, ensuring the test
-                            only starts when the server is fully awake.</li>
-                    </ul>
+                    <h3>Architecture & Defensive Loops</h3>
+                    <p>To ensure high performance and safety under adverse inputs, the architecture enforces closed-loop
+                        execution where agent actions undergo rigorous validation before triggering dynamic state changes.</p>
+                    <img src="assets/architecture-loop.png" alt="Defensive Loop for Safe Agent Actions"
+                        style="width: 100%; height: auto; border-radius: 12px; display: block; margin-top: 24px;">
+                </div>
 
-                    <div class="portal-diagram">
-                        <img src="assets/architecture-loop.png" alt="Defensive Loop for Safe Agent Actions"
+                <div class="portal-section">
+                    <h3>Benchmarking LLMs</h3>
+                    <h4>Testing Under Pressure</h4>
+                    <p>I tested several leading LLMs across 30-day simulated global disruption scenarios. The terminal below
+                        shows a live execution trace of the state machine evaluating autonomous decisions:</p>
+                    <div style="margin-top: 16px;">
+                        <img src="assets/openenv_terminal.png" alt="Terminal Output"
                             style="width: 100%; height: auto; border-radius: 12px; display: block; margin-top: 24px;">
-                    </div>
-                </div>
-
-                <div class="portal-section">
-                    <h3>Terminal Output</h3>
-                    <div class="terminal-mock">
-                        <div class="terminal-header">
-                            <div class="term-dot close"></div>
-                            <div class="term-dot min"></div>
-                            <div class="term-dot max"></div>
-                            <div class="term-title">openenv-logistics - bash</div>
-                        </div>
-                        <div class="terminal-body">
-                            <img src="assets/openenv_terminal.png" alt="Terminal Output"
-                                style="width: 100%; height: auto; border-radius: 12px; display: block; margin-top: 24px;">
-                        </div>
                     </div>
                 </div>
 
@@ -1605,13 +1786,13 @@
         </div>
     </div>
 
-    <!-- PORTAL OVERLAY 2: DROPGEN AI -->
-    <div id="portal-overlay-2" class="portal-overlay hidden" data-lenis-prevent>
-        <button class="close-portal" id="closePortal2">X</button>
-        <div class="portal-hero" id="portalHero2">
+    <!-- PORTAL OVERLAY 3: DROPGEN AI -->
+    <div id="portal-overlay-3" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal3">X</button>
+        <div class="portal-hero" id="portalHero3">
             <!-- Visual gets moved here -->
         </div>
-        <div class="portal-body" id="portalBody2">
+        <div class="portal-body" id="portalBody3">
             <div class="portal-content-inner portal-content-inner-2">
                 <div class="portal-tags">
                     <span>AI SaaS Platform</span>
@@ -1695,23 +1876,18 @@
     </div>
 
 
-    <!-- PORTAL OVERLAY 3: AI OUTREACH -->
-    <div id="portal-overlay-3" class="portal-overlay hidden" data-lenis-prevent>
-        <button class="close-portal" id="closePortal3">X</button>
-        <div class="portal-hero" id="portalHero3">
+    <!-- PORTAL OVERLAY 4: AI OUTREACH -->
+    <div id="portal-overlay-4" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal4">X</button>
+        <div class="portal-hero" id="portalHero4">
             <!-- Visual gets moved here -->
         </div>
-        <div class="portal-body" id="portalBody3">
-            <div class="portal-content-inner portal-content-inner-3">
+        <div class="portal-body" id="portalBody4">
+            <div class="portal-content-inner portal-content-inner-4">
                 <div class="demo-container">
                     <!-- Left Side: Overview -->
                     <div class="demo-info">
                         <div>
-                            <div class="demo-badge">
-                                <span class="demo-badge-dot"></span>
-                                Autonomous Engine
-                            </div>
-                            <h1 class="demo-title">AI-Powered Outreach System</h1>
                             <p class="demo-desc">Discovers Google Maps leads, extracts hidden business emails via web
                                 scraping, and sends highly personalized cold outreach campaigns—all running entirely on
                                 autopilot without manual intervention.</p>
@@ -1958,14 +2134,14 @@
         </div>
     </div>
 
-    <!-- PORTAL OVERLAY 4: AI ONBOARDING -->
-    <div id="portal-overlay-4" class="portal-overlay hidden" data-lenis-prevent>
-        <button class="close-portal" id="closePortal4">X</button>
-        <div class="portal-hero" id="portalHero4">
+    <!-- PORTAL OVERLAY 5: AI ONBOARDING -->
+    <div id="portal-overlay-5" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal5">X</button>
+        <div class="portal-hero" id="portalHero5">
             <!-- Visual gets moved here -->
         </div>
-        <div class="portal-body" id="portalBody4">
-            <div class="portal-content-inner portal-content-inner-4">
+        <div class="portal-body" id="portalBody5">
+            <div class="portal-content-inner portal-content-inner-5">
                 <div class="demo-container demo-container-4">
                     <!-- Left Side: Overview -->
                     <div class="demo-info">
@@ -2426,14 +2602,14 @@
         }
     </script>
 
-    <!-- PORTAL OVERLAY 5: TRUCK MANAGEMENT PORTAL -->
-    <div id="portal-overlay-5" class="portal-overlay hidden" data-lenis-prevent>
-        <button class="close-portal" id="closePortal5">X</button>
-        <div class="portal-hero" id="portalHero5">
+    <!-- PORTAL OVERLAY 6: TRUCK MANAGEMENT PORTAL -->
+    <div id="portal-overlay-6" class="portal-overlay hidden" data-lenis-prevent>
+        <button class="close-portal" id="closePortal6">X</button>
+        <div class="portal-hero" id="portalHero6">
             <!-- Visual gets moved here -->
         </div>
-        <div class="portal-body" id="portalBody5">
-            <div class="portal-content-inner portal-content-inner-5">
+        <div class="portal-body" id="portalBody6">
+            <div class="portal-content-inner portal-content-inner-6">
                 <div class="portal-tags">
                     <span>Enterprise · Production</span>
                 </div>
