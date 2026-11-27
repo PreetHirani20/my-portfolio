@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Source for assets/og-image.png (1200×630). Rendered by headless Chrome; see integrations/README.md. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#ECEEE7}
+  #stage{position:relative;width:1200px;height:630px;background:radial-gradient(52% 70% at 72% 52%, #FAFBF7 0%, transparent 72%), #ECEEE7}
+  #scene{position:absolute;inset:0;width:100%;height:100%}
+  .copy{position:absolute;left:72px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;gap:26px;color:#17201B}
+  .k{font:500 17px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#5D6962}
+  h1{margin:0;font:400 104px/.88 "Instrument Serif",Georgia,serif;letter-spacing:-.025em}
+  h1 em{color:#225840}
+  .s{font:500 26px/1.35 "Instrument Sans",sans-serif;color:#3E4943}
+  .url{position:absolute;left:72px;bottom:46px;display:flex;align-items:center;gap:12px;font:500 18px/1 "JetBrains Mono",monospace;color:#3E4943}
+  .url i{width:11px;height:11px;border-radius:50%;background:#225840;box-shadow:0 0 0 5px rgba(34,88,64,.18)}
+  .bubble{position:absolute;left:0;top:0;padding:14px 18px;border-radius:16px 16px 16px 4px;background:#fff;border:1px solid #D1D7CE;box-shadow:0 18px 40px -22px rgba(23,32,27,.5);font:500 17px/1.4 "JetBrains Mono",monospace;color:#17201B;opacity:0}
+  .bubble.on{opacity:1}
+  .bubble .who{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5D6962;margin-bottom:4px}
+  .tag{display:none}
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <div class="copy">
+    <p class="k">Preet Hirani · Forward Deployed AI Engineer</p>
+    <h1>Every AI starts out <em>clueless.</em></h1>
+    <p class="s">I teach it the job, armor it and ship it into real companies.</p>
+  </div>
+  <p class="url"><i></i>preethirani20.github.io/my-portfolio</p>
+  <div class="bubble on" id="bubble"><span class="who">P-20 says</span>Deployed. See you Monday.</div>
+  <div class="tag" id="tag"></div>
+</div>
+<script>
+  // Freeze the story at "Ship it": armored, badge on, waving. Fixed randomness keeps the eyes open at capture time.
+  Math.random = () => .99;
+  window.P20 = { p: 0.93, ready: false, reduce: false, talking: 0, fail() {}, poke() {}, blocked() {} };
+  addEventListener('pointermove', e => e.stopImmediatePropagation(), true);
+</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module" src="../js/robot.js"></script>
+</body></html>

@@ -52,3 +52,12 @@ Create a free Cal.com event type and set `booking.calUrl` in `js/data.js`. A "bo
 ## 6 · LinkedIn posts
 
 LinkedIn has no free public feed. Add posts to `window.POSTS` in `js/data.js` (link, title, one-line summary, tags).
+
+## Link preview image
+
+`assets/og-image.png` is rendered from `scripts/og.html` with headless Chrome:
+
+```
+python -m http.server 5190
+chrome --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --hide-scrollbars --window-size=1200,630 --virtual-time-budget=1700 --screenshot=assets/og-image.png http://127.0.0.1:5190/scripts/og.html
+```
